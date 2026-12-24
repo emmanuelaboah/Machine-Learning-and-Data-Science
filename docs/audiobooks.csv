@@ -1,0 +1,3 @@
+model,test_rows,observed_rate,mean_prediction,brier,average_precision,roc_auc
+Balanced logistic,1409,0.15897800,0.34883212,0.13562020,0.70500016,0.88345012
+Calibrated logistic,1409,0.15897800,0.16341323,0.07950514,0.70500016,0.88345012

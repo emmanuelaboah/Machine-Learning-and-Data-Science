@@ -1,0 +1,7 @@
+model,view,test_rows,accuracy
+Original training,Original,450,0.99111111
+Original training,Left,450,0.54222222
+Original training,Right,450,0.53555556
+Augmented training,Original,450,0.98888889
+Augmented training,Left,450,0.98666667
+Augmented training,Right,450,0.99777778
