@@ -1,51 +1,26 @@
-# End-to-End Deep Learning Project: Video Game Earnings Forecasting
+# Video game earnings regression
 
-This is an end-to-end Supervised Machine Learning Project for predicting how much money to expect future video game
-to earn based on historical data. The process involved preprocessing of the video game data to the deployment of
-model into production using Google Cloud ML-service.
+Estimate total game earnings from nine attributes, including critic rating, unit price and release characteristics. The [raw data](datasets/) are credited to Adam Geitgey.
 
-**Objective**: Develop a regression model using deep learning for predicting the total 
-earnings of a video game. 
+[Experiment](../ml_studies/sales.py) · [Metrics](../docs/sales.csv) · [Notebook](../studies.ipynb)
 
-**Tools and Packages**: Tensorflow, Keras, Cloud Computing, Scikit-learn, Tensorboard, Google SDK,
-Google Cloud ML-Service, JSON.
+## How well does each model handle unfamiliar inputs?
 
-**The full ML pipeline or steps involved in this end-to-end project are:**
- - Data preprocessing
- - Deep learning model building and training using the sales data
- - Visualization of model architecture and training progress using Tensorboard
- - Deployment of model into production on Google cloud ML-Service
+On the **102 test rows with unfamiliar inputs**, the neural network has the lowest mean absolute error at 1,991. These rows cover 85 distinct combinations of the nine inputs. The comparison weights each row equally.
 
+The supplied split contains 1,000 training rows and 400 test rows. Of the 400, 298 share all nine input values with a training row and 112 of those also match the earnings. Only the inputs determine which rows count as unfamiliar. The tables have no game identifier.
 
-**Dataset**:
+| Model | Mean absolute error, all 400 | Mean absolute error, 102 rows with new inputs |
+| --- | ---: | ---: |
+| Training median | 35,504 | 35,703 |
+| Ridge regression | 7,550 | 9,535 |
+| Neural network | 1,310 | 1,991 |
+| Boosted trees | 2,270 | 4,551 |
 
-The datasets can be found in the <i class="icon-cog"></i> **[datasets](https://github.com/emmanuelaboah/Machine-Learning-and-Data-Science/tree/master/sales%20forecasting/datasets)**
-directory. They consist of the raw historical data and the preprocessed data.
+Errors use the same units as `total_earnings`. The neural network uses three hidden layers of 150, 64 and 32 units with early stopping. The model learns input and target scaling from the training set and converts predictions back to earnings before evaluation.
 
-Reference to the raw data: *Adam Geitgey*
+## Run locally
 
-**Data Preprocessing**:
+From the repository root, run `uv run --locked python -m ml_studies sales`. For one held-out prediction, run `uv run --locked python "sales forecasting/prediction_model/predict.py"`.
 
-The Python Script for preprocessing the raw data can be found in the 
-<i class="icon-cog"></i> **[dataset_preprocessing](https://github.com/emmanuelaboah/Machine-Learning-and-Data-Science/tree/master/sales%20forecasting/dataset_preprocessing)**
-directory. It requires a path to the dataset.
-
-### Deep Learning Model:
-
-The details of the implementation of the deep learning model can be found in 
-the <i class="icon-cog"></i> **[prediction_model](https://github.com/emmanuelaboah/Machine-Learning-and-Data-Science/blob/master/sales%20forecasting/prediction_model/model.py)**
-directory. The error rate (mean squared error) of the model on the test data was
-below **0.40**.
-
-Tensorboard logger was also created for visualization of the model 
-architecture and the training progress.
-
-The *predict.py* script can also be used for prediction on a local machine.
-
-### Model Deployment
-The trained model was exported to a protobuff format (*.pb*) and hosted 
-on Google cloud service for online prediction.
-The details of requesting for prediction from the deployed model in 
-the cloud can be found in the **[request_prediction_from_cloud.py](https://github.com/emmanuelaboah/Machine-Learning-and-Data-Science/blob/master/sales%20forecasting/prediction_model/request_prediction_from_cloud.py)**
-script.
-
+The original [training](prediction_model/model.py) and [preprocessing](dataset_preprocessing/preprocess_data.py) paths now use the shared local pipeline. The optional preprocessing command writes named earnings targets to `results/sales/`. Historical scaled tables and price-target exports remain separate. The local workflow needs no cloud service.

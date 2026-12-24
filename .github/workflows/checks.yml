@@ -24,7 +24,8 @@ jobs:
           version: "0.11.18"
           enable-cache: false
       - run: uv sync --locked
-      - run: uv run --locked ruff check ml_studies tests
-      - run: uv run --locked ruff format --check ml_studies tests
+      - run: uv run --locked ruff check ml_studies tests studies.ipynb
+      - run: uv run --locked ruff format --check ml_studies tests studies.ipynb
       - run: uv run --locked python -W error -m unittest discover -s tests
       - run: uv run --locked python -W error -m ml_studies
+      - run: uv run --locked --group notebook jupyter execute studies.ipynb
