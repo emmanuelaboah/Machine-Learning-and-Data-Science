@@ -1,20 +1,9 @@
-# Import relevant libraries
-from preprocess_data import load_data
-from keras.models import load_model
-import pandas as pd
+"""Predict earnings for one held-out example without a remote service."""
 
-# Load the test dataset
-X_test = load_data("sales_data_testing_scaled.csv")
+from ml_studies.sales import load, models
 
-# Load the trained mode into the workspace
-model = load_model("h5_file/model.h5")
-
-# Make predictions
-prediction = model.predict(X_test)
-
-# Grab just the first element of the first prediction (since we only have one)
-prediction = prediction[0][0]
-
-print("Earnings Prediction for Proposed Product - ${}".format(prediction))
-
-
+if __name__ == "__main__":
+    (train, target), (test, truth) = load()
+    estimator = models()["Neural network"].fit(train, target)
+    prediction = estimator.predict(test.iloc[:1])[0]
+    print(f"Estimated earnings: {prediction:,.0f}   Observed: {truth.iloc[0]:,.0f}")
